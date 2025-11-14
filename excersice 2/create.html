@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>A to K Event Flow - Create Event</title>
+    <link rel="stylesheet" href="create.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+    />
+  </head>
+  <body id="root">
+    <div id="header">
+      <div id="leftSection">
+        <img src="/images/eventicon.png" />
+        <div id="titleName">A to K Event flow</div>
+      </div>
+      <div id="button">Create Event</div>
+    </div>
+
+    <div id="mainContainer">
+      <div class="createForm">
+        <div id="title">
+          <div id="img-class">
+            <img src="/images/cicon.png" />
+          </div>
+          <div>
+            <div id="heading">Create Your Event</div>
+            <div id="subHeading">
+              Plan, organize and host your event effortlessly!
+            </div>
+          </div>
+        </div>
+
+        <div id="content">
+          <div class="input">
+            <label class="textlabel">Event Title</label>
+            <input
+              type="text"
+              id="eventTitleInput"
+              placeholder="Enter your event title"
+              autocomplete="off"
+              onchange="formValidator.validateInput('eventTitleInput', true)"
+            />
+            <div class="errorTitle" ></div>
+          </div>
+
+          <div class="input">
+            <label class="textlabel">Organizer Name</label>
+            <input
+              type="text"
+              id="organizerName"
+              placeholder="Enter the organizer name"
+              autocomplete="off"
+              onchange="formValidator.validateInput('organizerName', true)"
+            />
+            <div class="errorOrganizer"></div>
+          </div>
+
+          <div class="groupTwoColumn">
+            <div class="input">
+              <label class="textlabel">Event Type</label>
+              <select
+                id="event-type"
+                onchange="formValidator.validateInput('event-type', true)"
+              >
+                <option value="" disabled selected>Select type</option>
+                <option>Workshop</option>
+                <option>Seminar</option>
+                <option>Symposium</option>
+              </select>
+              <div class="errorType"></div>
+            </div>
+            <div class="input">
+              <label class="textlabel">Number of seats</label>
+              <input
+                type="number"
+                id="no-of-seats"
+                placeholder="Enter the no of seats"
+                autocomplete="off"
+                oninput="formValidator.validateInput('no-of-seats', false)"
+                onkeydown="return event.key !== 'e' && event.key !== 'E'"
+              />
+              <div class="errorSeats"></div>
+            </div>
+          </div>
+
+          <div class="groupThreeColumn">
+            <div class="input">
+              <label class="textlabel">Event Date</label>
+              <input
+                type="date"
+                id="eventDate"
+                autocomplete="off"
+                onchange="formValidator.toggleTimeInputs();"
+              
+              />
+              
+               
+              <div class="errorDate"></div>
+            </div>
+            <div class="input">
+              <label class="textlabel">Start Time</label>
+              <input
+                type="time"
+                id="startTime"
+                autocomplete="off"
+              
+               
+              />
+            
+              <div class="errorStart"></div>
+            </div>
+            <div class="input">
+              <label class="textlabel">End Time</label>
+              <input
+                type="time"
+                id="end-time"
+                autocomplete="off"
+              
+                
+              />
+              
+              <div class="errorEnd"></div>
+            </div>
+          </div>
+
+          <div class="groupTwoColumn">
+            <div class="input">
+              <label class="textlabel">Location</label>
+              <div class="icon-div" id="location-div">
+                <input
+                  type="text"
+                  id="location"
+                  placeholder="Enter the event place"
+                  autocomplete="off"
+                  
+                  onchange="formValidator.validateInput('location', true)"
+                />
+              </div>
+              <div class="errorLocation"></div>
+            </div>
+            <div class="input">
+              <label class="textlabel">Price</label>
+              <div class="icon-div" id="price-div">
+                <input
+                  type="number"
+                  id="price"
+                  placeholder="Enter the Price"
+                  autocomplete="off"
+                  onchange="formValidator.validateInput('price', true)"
+                  onkeydown="return event.key !== 'e' && event.key !== 'E'"
+                />
+              </div>
+              <div class="errorPrice"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="buttonContainer">
+          <div id="cancel">Cancel</div>
+          <div id="create">Create Event</div>
+        </div>
+      </div>
+    </div>
+
+    <script src="create.js"></script>
+  </body>
+</html>

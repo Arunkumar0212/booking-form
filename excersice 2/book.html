@@ -1,0 +1,98 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="book.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/icon?family=Material+Icons"
+    />
+    <title>A to K event flow</title>
+  </head>
+
+  <body id="root">
+    <div id="header">
+      <div id="leftSection">
+        <img src="/images/eventicon.png" />
+        <div id="titleName">A to K Event flow</div>
+      </div>
+      <div id="button">Create Event</div>
+    </div>
+
+    <div id="mainContainer">
+      <div class="bookForm">
+        <div id="title">
+          <div>
+            <div id="heading">Ui/Ux Design Workshop</div>
+            <div id="subHeading">Complete your booking details</div>
+          </div>
+        </div>
+
+        <div id="content">
+
+          <div id="details">
+            <div class="item">
+              <div class="iconCircle" id="dateIcon"></div>
+              <div class="info">
+                <div id="date">Saturday, Nov 15 2025</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="iconCircle" id="timeIcon"></div>
+              <div class="info">
+                <div id="time">09:00-17:00</div>
+              </div>
+            </div>
+
+            <div class="item">
+              <div class="iconCircle" id="seatIcon"></div>
+              <div class="info">
+                <div id="seat">50 seats</div>
+                <div id="status">Available</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="input">
+            <div>
+              <label>Number of Seats</label>
+              <div class="seat">
+                <div id="minus">-</div>
+                <div>
+                  <input id="count" type="number" placeholder="1" />
+                </div>
+                <div id="positive">+</div>
+              </div>
+            </div>
+            <div>
+              <label>Full Name</label>
+              <div id="logoName">
+                <input type="text" id="name" placeholder="Enter your name" />
+              </div>
+            </div>
+
+            <div>
+              <label>Email Address</label>
+              <div id="logoMail">
+                <input
+                  type="email"
+                  id="mail"
+                  placeholder="Enter your email address"
+                />
+              </div>
+            </div>
+          </div>
+
+          <div id="price">
+            <div>Total Price</div>
+            <div id="value">Rs.999</div>
+          </div>
+        </div>
+
+        <div id="buttonContainer">
+          <div id="cancel">Cancel</div>
+          <div id="book">Confirm Booking</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

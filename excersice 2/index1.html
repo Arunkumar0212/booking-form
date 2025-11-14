@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Input Fields with Icons</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <style>
+      .search {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 2em;
+        border: #666 1px solid;
+        border-radius: 8px;
+        gap: 5px;
+      }
+      .search input {
+        width: 100%;
+        border: none;
+        outline: none;
+        background-color: transparent;
+        font-size: 1em;
+      }
+      .search i {
+        font-size: 1.1em;
+        cursor: pointer;
+        margin-left: 10px;
+        color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="input-wrapper">
+       <div>Browse Events</div>
+   <div>Discover and book your </div>
+      <div class="search">
+      <label for="search"> <i class="fa-solid fa-magnifying-glass" ></i></label>
+        <input type="text" id="search" placeholder="Search events by date,name and" />
+      </div>
+    </div>
+  </body>
+</html>

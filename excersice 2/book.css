@@ -1,0 +1,648 @@
+:root {
+  --color-primary: #ff6b35;
+  --color-primary-light: #ff8555;
+  --color-primary-dark: #fa571c;
+  --color-primary-hover: #ee811b;
+  --color-danger: #ff5378;
+  --color-success: #22c55e;
+  --color-success-bg: #22c55e1a;
+  --color-tint-bg: #ff6f3a0d;
+  --color-tint-border: #ff6f3a15;
+  --color-cancel-bg: #fff8f179;
+  --color-border-hover: #ff440041;
+  --color-border-focus: #ff6e3a81;
+  --color-border-focus-light: #ffb399;
+  --bg-gradient-start: #fff5f0;
+  --bg-gradient-end: #ffe8dc;
+
+  --font-letter-spacing: 0.035em;
+  --font-size-base-vw: 0.833vw;
+  --font-size-title-vw: 0.917vw;
+  --font-size-heading-vw: 1.458vw;
+  --font-size-input-vw: 0.76vw;
+  --font-size-icon-vw: 1.1vw;
+  --header-height: 4.2em;
+  --max-form-width: 42em;
+  --radius-sm: 0.5em;
+  --radius-md: 0.75em;
+  --radius-lg: 1em;
+}
+
+* {
+  font-family: sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  letter-spacing: var(--font-letter-spacing);
+  font-size: var(--font-size-base-vw);
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+}
+
+#root > #mainContainer {
+  width: 100%;
+  min-height: 100vh;
+  padding-top: var(--header-height);
+  background: linear-gradient(
+    135deg,
+    var(--bg-gradient-start),
+    var(--bg-gradient-end)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#root > #header {
+  background-color: #ffffff;
+  color: #2d1b1f;
+  width: 100%;
+  height: var(--header-height);
+  top: 0;
+  left: 0;
+  position: fixed;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 0.125em 0.625em rgba(0, 0, 0, 0.05);
+}
+
+#root > #header #leftSection {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+
+#root > #header > #leftSection > img {
+  width: 3em;
+  height: 3em;
+  object-fit: contain;
+  margin-left: 1em;
+}
+
+#root > #header > #leftSection > #titleName {
+  font-size: var(--font-size-title-vw);
+  color: var(--color-primary);
+}
+
+#root > #header > #button {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-primary-light)
+  );
+  font-size: var(--font-size-base-vw);
+  color: white;
+  padding: 0.57em 0.75em;
+  border-radius: var(--radius-sm);
+  margin-right: 1em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0.25em 0.375em rgba(255, 107, 53, 0.2);
+}
+
+#root > #header > #button:hover {
+  box-shadow: 0 0.375em 0.75em rgba(255, 107, 53, 0.3);
+  transform: scale(1.02);
+}
+
+#root > #mainContainer > .bookForm {
+  width: 100%;
+  max-width: var(--max-form-width);
+  padding: 3.7em 2.5em;
+  background-color: white;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0.625em 2.5em rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 3.5em;
+}
+
+#root > #mainContainer > .bookForm > #title {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  padding-bottom: 0.5em;
+  border-bottom: 0.125em solid var(--bg-gradient-start);
+}
+
+#root > #mainContainer > .bookForm > #title > div > #heading {
+  font-size: var(--font-size-heading-vw);
+  color: var(--color-primary);
+  line-height: 1.5;
+}
+
+#root > #mainContainer > .bookForm > #title > div > #subHeading {
+  color: var(--color-primary-light);
+  line-height: 1.4;
+}
+
+#root > #mainContainer > .bookForm > #content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.7em;
+}
+
+#root > #mainContainer > .bookForm > #content > #details {
+  width: 100%;
+  background-color: var(--color-tint-bg);
+  user-select: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5em;
+  border-radius: var(--radius-md);
+  padding: 2em 1.5em;
+  border: 0.0625em solid var(--color-tint-border);
+}
+
+#root > #mainContainer > .bookForm > #content > #details .item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.75em;
+}
+
+#root > #mainContainer > .bookForm > #content > #details > .item .iconCircle {
+  width: 3em;
+  height: 3em;
+  border-radius: 50%;
+  background-color: var(--color-tint-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#root > #mainContainer > .bookForm > #content > #details > .item > #seatIcon {
+  background-color: var(--color-success-bg);
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > #details
+  > .item
+  > #dateIcon::before {
+  font-family: "Material Icons";
+  content: "\e935";
+  color: var(--color-primary);
+  font-size: 1.5em;
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > #details
+  > .item
+  > #timeIcon::before {
+  font-family: "Material Icons";
+  content: "\e8b5";
+  color: var(--color-primary);
+  font-size: 1.5em;
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > #details
+  > .item
+  > #seatIcon::before {
+  font-family: "Material Icons";
+  content: "\e637";
+  color: var(--color-success);
+  font-size: 1.5em;
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > #details
+  > .item
+  > .iconCircle
+  .info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+  align-items: center;
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > #details
+  > .item
+  > .iconCircle
+  > .info
+  #date,
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > #details
+  > .item
+  > .iconCircle
+  > .info
+  #time,
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > #details
+  > .item
+  > .iconCircle
+  > .info
+  #seat {
+  font-weight: 520;
+  color: #2d1b1f;
+  font-size: 0.95em;
+  position: static;
+}
+
+#status {
+  font-size: 0.8em;
+  color: var(--color-success);
+  font-weight: 500;
+}
+
+#root > #mainContainer > .bookForm > #content > .input {
+  display: flex;
+  flex-direction: column;
+  gap: 1.7em;
+}
+
+#root > #mainContainer > .bookForm > #content > .input label {
+  display: block;
+  color: #2d1b1f;
+}
+
+#root > #mainContainer > .bookForm > #content > .input div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5em;
+}
+
+#root > #mainContainer > .bookForm > #content > .input input::placeholder {
+  color: #999;
+  letter-spacing: var(--font-letter-spacing);
+  user-select: none;
+}
+
+#root > #mainContainer > .bookForm > #content > .input > div > .seat {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5em;
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > .seat
+  > div:nth-child(1) {
+  width: 2.75em;
+  height: 2.3125em;
+  background-color: #f4eeee;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > .seat
+  > div:nth-child(2) {
+  width: 3.75em;
+  height: 2.3125em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  outline: none;
+  border: 0.09375em solid transparent;
+  background-color: white;
+  transition: border 0.3s ease, background-color 0.3s ease;
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > .seat
+  > div:nth-child(2):hover {
+  outline: none;
+  border: 0.0625em solid var(--color-border-hover);
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > .seat
+  > div:nth-child(2):focus-within {
+  outline: none;
+  border: 0.0625em solid var(--color-border-focus);
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > .seat
+  > div
+  > #count {
+  outline: none;
+  border: none;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > .seat
+  > div
+  > input[type="number"]::-webkit-inner-spin-button,
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > .seat
+  > div
+  > input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > .seat
+  > div:nth-child(3) {
+  width: 2.75em;
+  height: 2.3125em;
+  background-color: #f4eeee;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#root > #mainContainer > .bookForm > #content > .input > div > .seat > #minus {
+  user-select: none;
+  font-size: 1.04em;
+  transition: all 0.3s ease;
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > .seat
+  > #positive:hover,
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > .seat
+  > #minus:hover {
+  box-shadow: 0 0.375em 0.75em rgba(255, 107, 53, 0.3);
+  cursor: pointer;
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > .seat
+  > #positive:active,
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > .seat
+  > #minus:active {
+  transform: translateY(0);
+  box-shadow: 0 0.125em 0.375em rgba(255, 107, 53, 0.2);
+}
+
+#root > #mainContainer > .bookForm > #content > .input > div > #logoName,
+#root > #mainContainer > .bookForm > #content > .input > div > #logoMail {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: 0.09375em solid #e8e8e8;
+  background-color: #fafafa;
+  padding: 0;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  font-size: var(--font-size-input-vw);
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > #logoName::before {
+  font-family: "Material Icons";
+  font-style: normal;
+  font-size: var(--font-size-icon-vw);
+  content: "\e7fd";
+  position: absolute;
+  left: 0.625em;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.3;
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > #logoName
+  > input {
+  outline: none;
+  border: none;
+  background: transparent;
+  width: 100%;
+  height: 3em;
+  font-size: var(--font-size-input-vw);
+  padding: 0.875em 3.1em;
+  border-radius: var(--radius-sm);
+  margin: 0;
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > #logoMail::before {
+  font-family: "Material Icons";
+  font-style: normal;
+  font-size: var(--font-size-icon-vw);
+  content: "\e158";
+  position: absolute;
+  left: 0.625em;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.3;
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > #logoMail
+  > input {
+  outline: none;
+  border: none;
+  background: transparent;
+  width: 100%;
+  height: 3em;
+  font-size: var(--font-size-input-vw);
+  padding: 0.875em 3.1em;
+  border-radius: var(--radius-sm);
+  margin: 0;
+}
+
+#root > #mainContainer > .bookForm > #content > .input > div > #logoName:hover,
+#root > #mainContainer > .bookForm > #content > .input > div > #logoMail:hover {
+  border: 0.09375em solid var(--color-primary-hover);
+  background-color: #fafafa;
+}
+
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > #logoName:focus-within,
+#root
+  > #mainContainer
+  > .bookForm
+  > #content
+  > .input
+  > div
+  > #logoMail:focus-within {
+  outline: none;
+  border-color: var(--color-border-focus-light);
+  background-color: #fffaf8;
+}
+
+#root > #mainContainer > .bookForm > #content > #price {
+  width: 100%;
+  height: 4.875em;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1em;
+  background-color: var(--color-tint-bg);
+  border-radius: var(--radius-md);
+  border: 0.0625em solid var(--color-tint-border);
+}
+
+#root > #mainContainer > .bookForm > #content > #price div {
+  color: var(--color-primary-dark);
+  font-weight: 530;
+}
+
+#root > #mainContainer > .bookForm > #content > #price > #value {
+  font-weight: 550;
+}
+
+#root > #mainContainer > .bookForm > #buttonContainer {
+  display: flex;
+  justify-content: end;
+  gap: 1.5em;
+}
+
+#root > #mainContainer > .bookForm > #buttonContainer > #cancel,
+#root > #mainContainer > .bookForm > #buttonContainer > #book {
+  padding: 0.57em 0.75em;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  text-align: center;
+}
+
+#root > #mainContainer > .bookForm > #buttonContainer > #cancel {
+  background-color: var(--color-cancel-bg);
+  color: var(--color-danger);
+  border: var(--color-danger) 0.0625em solid;
+}
+
+#root > #mainContainer > .bookForm > #buttonContainer > #cancel:hover {
+  transform: translateY(-0.0625em);
+  box-shadow: 0 0.125em 0.5em rgba(0, 0, 0, 0.1);
+}
+
+#root > #mainContainer > .bookForm > #buttonContainer > #book {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary),
+    var(--color-primary-light)
+  );
+  color: white;
+  box-shadow: 0 0.25em 0.375em rgba(255, 107, 53, 0.2);
+}
+
+#root > #mainContainer > .bookForm > #buttonContainer > #book:hover {
+  transform: translateY(-0.125em);
+  box-shadow: 0 0.375em 0.75em rgba(255, 107, 53, 0.3);
+}
+
+#root > #mainContainer > .bookForm > #buttonContainer > #book:active {
+  transform: translateY(0);
+  box-shadow: 0 0.125em 0.375em rgba(255, 107, 53, 0.2);
+}
